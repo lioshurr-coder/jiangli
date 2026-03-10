@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>惩罚审稿人</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+        }
+        
+        #gameContainer {
+            position: relative;
+            width: 900px;
+            height: 700px;
+            background: linear-gradient(180deg, #2d2d44 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        
+        #gameCanvas {
+            display: block;
+            cursor: crosshair;
+        }
+        
+        .start-screen, .end-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+        }
+        
+        .start-screen h1 {
+            font-size: 48px;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255,68,68,0.5);
+            margin-bottom: 10px;
+            animation: blood-drip 2s ease-in-out infinite;
+        }
+        
+        @keyframes blood-drip {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,68,68,0.5), 0 5px 10px rgba(255,0,0,0.3); }
+            50% { text-shadow: 0 0 30px rgba(255,68,68,0.8), 0 8px 15px rgba(255,0,0,0.5); }
+        }
+        
+        .start-screen .subtitle {
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            padding: 15px 50px;
+            font-size: 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255,68,68,0.4);
+        }
+        
+        .btn-start:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255,68,68,0.6);
+        }
+        
+        .btn-publish {
+            background: linear-gradient(135deg, #44ff44, #00cc00);
+            color: white;
+            margin-right: 20px;
+        }
+        
+        .btn-reject {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: white;
+        }
+        
+        .end-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .disclaimer {
+            position: absolute;
+            bottom: 20px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .accept-text {
+            font-size: 80px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255,215,0,0.8);
+            animation: accept-fall 1s ease-out;
+        }
+        
+        @keyframes accept-fall {
+            0% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+            50% { transform: translateY(20px) scale(1.1); }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        
+        .stats {
+            color: #aaa;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="900" height="700"></canvas>
+        
+        <div id="startScreen" class="start-screen">
+            <h1>🔨 惩罚审稿人 🔨</h1>
+            <p class="subtitle">你的论文，由你做主</p>
+            <button class="btn btn-start" onclick="startGame()">开始审稿</button>
+            <p class="disclaimer">本游戏纯属娱乐，请勿对真实审稿人实施暴力</p>
+        </div>
+        
+        <div id="acceptScreen" class="start-screen hidden">
+            <div class="accept-text">ACCEPT!</div>
+            <p style="color: #fff; margin-top: 20px; font-size: 18px;">审稿人已投降，你的选择是？</p>
+            <div class="end-buttons">
+                <button class="btn btn-publish" onclick="chooseEnding('publish')">发表</button>
+                <button class="btn btn-reject" onclick="chooseEnding('reject')">撤稿</button>
+            </div>
+        </div>
+        
+        <div id="endScreen" class="end-screen hidden">
+            <h1 id="endTitle" style="font-size: 48px; margin-bottom: 20px;"></h1>
+            <div class="stats" id="endStats"></div>
+            <button class="btn btn-start" onclick="restartGame()" style="margin-top: 30px;">再玩一次</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
